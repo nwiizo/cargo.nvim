@@ -1,5 +1,9 @@
 # 🚀 cargo.nvim
 
+Run `:checkhealth cargo` to see the plugin version, the native module path
+and the Cargo executable visible to Neovim. If the module is missing, run
+`cargo build --locked --release` in the plugin checkout. See the [roadmap](ROADMAP.md).
+
 [![Rust CI](https://github.com/nwiizo/cargo.nvim/actions/workflows/rust.yml/badge.svg)](https://github.com/nwiizo/cargo.nvim/actions/workflows/rust.yml)
 [![Lua CI](https://github.com/nwiizo/cargo.nvim/actions/workflows/lua.yml/badge.svg)](https://github.com/nwiizo/cargo.nvim/actions/workflows/lua.yml)
 

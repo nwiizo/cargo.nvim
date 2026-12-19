@@ -2,7 +2,7 @@
 local vim = _G.vim
 local command = require("cargo.command")
 local config = require("cargo.config")
-local M = {}
+local M = { version = "0.2.0" }
 
 -- Debug utilities
 local function debug_print(...)
@@ -14,19 +14,23 @@ end
 ---@type CargoNvimOptions
 local active_opts = config.resolve()
 
--- Load Cargo library
-local function load_cargo_lib()
-	if package.loaded.cargo_nvim then
-		return package.loaded.cargo_nvim
-	end
-
+function M.library_path()
 	local plugin_dir = vim.fn.fnamemodify(vim.fn.resolve(debug.getinfo(1, "S").source:sub(2)), ":h:h:h")
 	debug_print("Plugin directory:", plugin_dir)
 
 	local lib_name = vim.fn.has("mac") == 1 and "libcargo_nvim.dylib"
 		or vim.fn.has("win32") == 1 and "cargo_nvim.dll"
 		or "libcargo_nvim.so"
-	local lib_path = plugin_dir .. "/target/release/" .. lib_name
+	return plugin_dir .. "/target/release/" .. lib_name
+end
+
+-- Load Cargo library
+local function load_cargo_lib()
+	if package.loaded.cargo_nvim then
+		return package.loaded.cargo_nvim
+	end
+
+	local lib_path = M.library_path()
 	debug_print("Looking for library at:", lib_path)
 
 	if vim.fn.filereadable(lib_path) == 0 then

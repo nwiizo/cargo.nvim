@@ -24,6 +24,8 @@ assert(not pcall(config.resolve, { commands = { invalid = { nargs = 2 } } }))
 assert(not pcall(config.resolve, { commands = { invalid = { args = { value = "--release" } } } }))
 
 local cargo = require("cargo")
+assert(cargo.version == "0.2.0")
+assert(vim.fn.filereadable(cargo.library_path()) == 1)
 local opts = {
 	auto_close = false,
 	commands = {
